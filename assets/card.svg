@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="llm-api">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1324"/>
+      <stop offset="1" stop-color="#101c31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#ffffff" opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="638" height="298" rx="18" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+  <rect x="1" y="1" width="638" height="298" rx="18" fill="url(#dots)"/>
+  <circle cx="575" cy="35" r="195" fill="url(#glow)"/>
+
+  <rect x="32" y="30" width="54" height="54" rx="14" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g transform="translate(45,43) scale(1.1667)" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.2 5.2l2.8 2.8M16 16l2.8 2.8M18.8 5.2 16 8M8 16l-2.8 2.8"/>
+  </g>
+
+  <text x="100" y="53" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#38bdf8">LLM · RETRIEVAL API</text>
+  <text x="100" y="81" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="30" font-weight="800" fill="#f8fafc">llm-api</text>
+
+  <text x="32" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16.5" fill="#9fb0c6">Flask API for asset retrieval and article generation</text>
+  <text x="32" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16.5" fill="#9fb0c6">with LlamaIndex vector stores.</text>
+
+  <rect x="32" y="240" width="74" height="30" rx="15" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/><text x="45" y="260" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="12.5" font-weight="600" fill="#38bdf8">Python</text>
+  <rect x="114" y="240" width="66" height="30" rx="15" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/><text x="127" y="260" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Flask</text>
+  <rect x="188" y="240" width="106" height="30" rx="15" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/><text x="201" y="260" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">LlamaIndex</text>
+  <rect x="302" y="240" width="122" height="30" rx="15" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/><text x="315" y="260" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Hugging Face</text>
+</svg>
