@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/card.svg" alt="llm-api — LLM retrieval API" width="100%">
+</p>
+
 # llm-api
 
 Flask REST API for a custom LLM application: retrieve assets (images, audio, video,
