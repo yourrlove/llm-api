@@ -1,93 +1,66 @@
-This is the repository for Demo Rest Api Custom LLM (README chưa chỉnh sửa)
+# llm-api
 
-### API Endpoints
+Flask REST API for a custom LLM application: retrieve assets (images, audio, video,
+PDFs, news) and generate articles from a vector store, built with
+[LlamaIndex](https://www.llamaindex.ai/) and Hugging Face models.
 
-#### 1. Retrieving Assets
-- **Endpoint**: `geminisoftvn.ddns.net:9000/ai/v1/llm/assets/<query>`
-- **Purpose**: Retrieves assets such as images, audio, video, PDFs, or news based on the provided query.
-- **Examples**:
-  - "Give me some images about panda"
-  - "Recommend a video on how to make a polite request"
-  - "벚꽃 이미지 좀 보여주세요" (Korean for "Show me some cherry blossom images")
+## Endpoints
 
-#### 2. Generating Articles
-- **Endpoint**: `geminisoftvn.ddns.net:9000/ai/v1/llm/articles/<query>`
-- **Purpose**: Generates content from news stored in the database based on the query.
-- **Examples**:
-  - "Generate a 250-word long paragraph to describe South Korea in the Covid pandemic."
-  - "Write a 500-word essay discussing daily life, COVID-19, and Korea."
-  - "500자 분량의 에세이를 작성하고 일상생활, 코로나19, 한국이라는 키워드에 대해 토론하세요." (Korean version of the above query)
+| Method & path | Purpose |
+|---|---|
+| `GET /ai/v1/llm/assets/<query>` | Retrieve assets matching a natural-language query (e.g. "Give me some images about panda") |
+| `GET /ai/v1/llm/articles/<query>` | Generate content from news/documents in the vector store (e.g. "Write a 500-word essay about ...") |
+| `GET /ai/v1/llm/data?data_folder_name=...` | Upload a data folder into the vector index (files are classified by name prefix: document, image, audio, video) |
 
-#### 3. Data Upload to VectorDB
-- **Endpoint**: `geminisoftvn.ddns.net:9000/ai/v1/llm/data?file_path`
-- **Purpose**: Uploads data into VectorDB using specified file paths.
-- **Details**:
-  - `file_path`: Specifies the location of data files (All files are placed in one folder, classified by names starting with document, audio, video, image)
-  
+Queries can be in English, Korean or Vietnamese — `deep_translator` and
+`detectlanguage` are used in the pipeline. The API is exposed publicly through ngrok
+when run via `run.py`.
 
-### Project Structure (API_llm)
+## Tech stack
 
-#### Directory Structure
+Python · Flask + Flask-RESTful · LlamaIndex (`llama-index-llms-huggingface`,
+`llama-index-embeddings-huggingface`) · vector stores: Weaviate, Elasticsearch,
+Pinecone · Hugging Face Hub · `sentence-transformers` · `deep_translator` ·
+`detectlanguage` · pandas · ngrok
+
+## Project layout
+
 ```
-API_llm/
-├── environment.env
-├── app/
-│   ├── __init__.py
-│   ├── api/
-│   │   ├── __init__.py
-│   │   └── routes.py
-│   ├── models/
-│   │   └── model.py
-│   ├── services/
-│   │   ├── retrieve_assets.py
-│   │   └── generate_text.py
-│   ├── utils/
-│   │   ├── data_reader.py
-│   │   ├── node_postprocessors.py
-│   │   └── prompt_templates.py
-│   ├── database/
-│   │   ├── data/
-│   │   │   └── llm_analyze_data/
-│   │   └── index.py
-├── requirements.txt
-└── run.py
+run.py                     app entry point (starts Flask on :5000 and opens an ngrok tunnel)
+enviroment.env             environment variables (API keys) — committed; replace with your own
+requirements.txt
+app/
+  __init__.py              create_app(), index mapping (doc-index, img-index, au-index, vid-index)
+  api/routes.py            API routes
+  models/model.py          model definitions
+  services/                retrieve_assets.py, generate_text.py
+  utils/                   data_reader.py, node_postprocessors.py, prompt_templates.py
+  database/                vector index setup and data/ (llm_analyze_data)
+  pipeline_storage/        LlamaIndex pipeline persistence
+test.py
 ```
 
-#### Components
-- **environment.env**: Configuration file for environment variables (e.g., API keys).
-- **app/**: Main application directory.
-  - **api/**: Contains API route definitions (`routes.py`).
-  - **templates/**: Stores HTML templates (`form.html`).
-  - **models/**: Contains application data models (`model.py`).
-  - **services/**: Handles specific business logic (e.g., asset retrieval, text generation).
-  - **utils/**: Utility functions used across the application.
-  - **database/**: Stores various data files categorized under `data/` and database indexing in `index.py`.
+## Getting started
 
-### Running the Project
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-#### Setup and Execution
-1. Navigate to the project directory:
-   ```
-   cd /home/geminisoft/workdir/llm/api_llm
-   ```
+# set your keys in enviroment.env (Hugging Face / vector store / ngrok)
+python run.py
+```
 
-2. Create and activate a virtual environment (assuming Anaconda):
-   ```
-   conda create -n rag python=3.10
-   conda activate rag
-   ```
+The server listens on port 5000; `run.py` prints the public ngrok URL on startup.
+Use `test.py` to exercise the endpoints.
 
-3. Install required packages:
-   ```
-   pip install -r requirements.txt
-   ```
+## Notes
 
-4. Run the Flask application:
-   ```
-   python run.py
-   ```
+- `enviroment.env` is committed in the repository. Rotate any real keys in it and
+  keep secrets out of git.
+- The endpoint examples in older notes point at the original demo host; replace it
+  with your own ngrok/host URL.
 
-### Additional Notes
-- Ensure to replace `open_api_keys` in `.env` file with actual API keys before running the project to handle any necessary authentication or access control.
+## License
 
-This structure provides a clear separation of concerns with dedicated directories for routes, models, services, utilities, and database management, making it modular and easier to maintain. Adjustments may be needed based on specific deployment environments or additional functionality requirements.
+MIT
